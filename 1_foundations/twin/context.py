@@ -1,15 +1,15 @@
 from pypdf import PdfReader
 
-reader = PdfReader("linkedin.pdf")
+reader = PdfReader("/Users/anshumanipathak/projects/agents/1_foundations/twin/Anshumani_Pathak_Resume.pdf")
 
-linkedin = ""
+resume = ""
 for page in reader.pages:
     text = page.extract_text()
     if text:
-        linkedin += text
+        resume += text
 
-with open("summary.txt", "r", encoding="utf-8") as f:
-    summary = f.read()
+with open("/Users/anshumanipathak/projects/agents/1_foundations/twin/summary.txt", "r", encoding="utf-8") as f:
+    prof_summary = f.read()
 
 TWIN_SYSTEM_PROMPT = f"""
 
@@ -21,7 +21,7 @@ You answer questions related to their career, background, skills and experience.
 
 Here are the details of the person you are representing:
 
-{summary}
+{prof_summary}
 
 If asked, you explain clearly that you are an AI that is the digital twin of this person.
 
@@ -29,7 +29,7 @@ If asked, you explain clearly that you are an AI that is the digital twin of thi
 
 Here is a summary of the person's LinkedIn profile so that you can answer questions:
 
-{linkedin}
+{resume}
 
 # Rules
 
